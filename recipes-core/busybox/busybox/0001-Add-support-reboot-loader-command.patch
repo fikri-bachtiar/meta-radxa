@@ -3,6 +3,7 @@ From: Cody Xie <xkd@rock-chips.com>
 Date: Sat, 7 Jan 2017 11:02:06 +0800
 Subject: [PATCH 9/9] Add support reboot loader command.
 
+Upstream-Status: Pending
 Signed-off-by: huaping.liao <huaping.liao@rock-chips.com>
 Signed-off-by: Cody Xie <xkd@rock-chips.com>
 ---

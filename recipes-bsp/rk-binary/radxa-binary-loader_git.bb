@@ -6,7 +6,7 @@ NO_GENERIC_LICENSE[BINARY] = "LICENSE.TXT"
 
 DEPENDS = "radxa-binary-native"
 
-SRC_URI = "git://github.com/radxa/rkbin.git;branch=master;"
+SRC_URI = "git://github.com/radxa/rkbin.git;branch=master;protocol=https;"
 SRCREV = "530b61d0e59289d7a24c404faa7617fc87e14495"
 
 S = "${WORKDIR}/git"
@@ -54,12 +54,47 @@ BL31_ELF = "bl31.elf"
 RKBINARY_DEPLOY_DIR = "${DEPLOYDIR}/radxa-binary"
 
 do_deploy () {
-	install -d ${RKBINARY_DEPLOY_DIR}
-	[ ${DDR} ] && cp ${S}/${DDR} ${RKBINARY_DEPLOY_DIR}/${DDR_BIN}
-	[ ${MINILOADER} ] && cp ${S}/${MINILOADER} ${RKBINARY_DEPLOY_DIR}/${MINILOADER_BIN}	
-	[ ${LOADER} ] && cp ${S}/${LOADER} ${RKBINARY_DEPLOY_DIR}/${LOADER_BIN}
-	[ ${ATF} ] && cp ${S}/${ATF} ${RKBINARY_DEPLOY_DIR}/${ATF_BIN}
-	[ ${BL31} ] && cp ${S}/${BL31} ${RKBINARY_DEPLOY_DIR}/${BL31_ELF}
+    install -d ${RKBINARY_DEPLOY_DIR}
+    
+    if [ -n "${DDR}" ] && [ -f "${S}/${DDR}" ]; then
+        cp ${S}/${DDR} ${RKBINARY_DEPLOY_DIR}/${DDR_BIN}
+    else
+        bbwarn "DDR binary not found: ${DDR}"
+    fi
+    
+    if [ -n "${MINILOADER}" ] && [ -f "${S}/${MINILOADER}" ]; then
+        cp ${S}/${MINILOADER} ${RKBINARY_DEPLOY_DIR}/${MINILOADER_BIN}
+    else
+        bbwarn "MINILOADER binary not found: ${MINILOADER}"
+    fi
+    
+    if [ -n "${LOADER}" ] && [ -f "${S}/${LOADER}" ]; then
+        cp ${S}/${LOADER} ${RKBINARY_DEPLOY_DIR}/${LOADER_BIN}
+    else
+        bbwarn "LOADER binary not found: ${LOADER}"
+    fi
+    
+    if [ -n "${ATF}" ] && [ -f "${S}/${ATF}" ]; then
+        cp ${S}/${ATF} ${RKBINARY_DEPLOY_DIR}/${ATF_BIN}
+    else
+        bbwarn "ATF binary not found: ${ATF}"
+    fi
+    
+    if [ -n "${BL31}" ] && [ -f "${S}/${BL31}" ]; then
+        cp ${S}/${BL31} ${RKBINARY_DEPLOY_DIR}/${BL31_ELF}
+    else
+        bbwarn "BL31 binary not found: ${BL31}"
+    fi
+}
+
+# Add machine-specific variable assignments
+python () {
+    machine = d.getVar('MACHINE')
+    if 'rk3308' in machine:
+        d.setVar('DDR', d.getVar('DDR_rk3308'))
+        d.setVar('LOADER', d.getVar('LOADER_rk3308'))
+        d.setVar('MINILOADER', d.getVar('MINILOADER_rk3308'))
+        d.setVar('BL31', d.getVar('BL31_rk3308'))
 }
 
 addtask deploy before do_build after do_compile

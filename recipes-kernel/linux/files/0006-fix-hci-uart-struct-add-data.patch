@@ -1,0 +1,25 @@
+From 60646668112d8cd9289ef6b38e070f6fa22eb10e Mon Sep 17 00:00:00 2001
+From: Fikri <fikri@mail.com>
+Date: Thu, 9 Oct 2025 02:44:30 +0000
+Subject: [PATCH] fix: hci uart struct add data
+
+---
+ drivers/bluetooth/hci_uart.h | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/bluetooth/hci_uart.h b/drivers/bluetooth/hci_uart.h
+index ded83b338ae9..06d1f85f3146 100644
+--- a/drivers/bluetooth/hci_uart.h
++++ b/drivers/bluetooth/hci_uart.h
+@@ -67,6 +67,8 @@ struct hci_uart;
+ 
+ struct hci_uart_proto {
+ 	unsigned int id;
++	char *name;
++	unsigned short manufacturer;
+ 	int (*open)(struct hci_uart *hu);
+ 	int (*close)(struct hci_uart *hu);
+ 	int (*flush)(struct hci_uart *hu);
+-- 
+2.43.0
+

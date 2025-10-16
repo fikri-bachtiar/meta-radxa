@@ -3,7 +3,7 @@ SECTION = "devel"
 LICENSE = "BSD"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=47819091dc3777f6899ac4e6dbff2613"
 
-SRC_URI = "git://github.com/oblique/create_ap.git;branch=master;"
+SRC_URI = "git://github.com/oblique/create_ap.git;branch=master;protocol=https;"
 SRCREV = "462c09fc88d9d6a6037e8f5b64f14492508bba90"
 
 SRC_URI[md5sum] = "dc6c5a027508ffa09d2c3c2ed152e14a"
@@ -13,7 +13,7 @@ S = "${WORKDIR}/git"
 
 inherit systemd
 
-RDEPENDS_${PN} += "bash util-linux procps hostapd iw dnsmasq"
+RDEPENDS:${PN} += "bash util-linux procps hostapd iw dnsmasq"
 
 do_install() {
 	install -d ${D}/${bindir}
@@ -35,11 +35,11 @@ do_install() {
 	install -m 0644 "${S}/README.md" ${D}/${docdir}/create_ap/README.md
 }
 
-FILES_${PN} += "\
+FILES:${PN} += "\
 	${datadir}/bash-completion/* \
 	"
 
-SYSTEMD_SERVICE_${PN} = "create_ap.service"
+SYSTEMD_SERVICE:${PN} = "create_ap.service"
 
 do_configure[noexec] = "1"
 do_compile[noexec] = "1"

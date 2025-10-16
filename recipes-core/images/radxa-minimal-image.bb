@@ -13,5 +13,8 @@ CORE_IMAGE_BASE_INSTALL += " \
     kernel-modules \
 "
 
-EXTRA_USERS_PARAMS = "usermod -P rock root;"
-EXTRA_USERS_PARAMS += "useradd -P rock rock;"
+# Use relative paths for user modifications
+EXTRA_USERS_PARAMS = "\
+    usermod -p '$(openssl passwd -6 rock)' root; \
+    useradd -p '$(openssl passwd -6 rock)' rock; \
+"

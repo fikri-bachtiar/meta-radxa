@@ -1,0 +1,22 @@
+From 4f2a2a5f6a7695747671e517ae1ba73f88ed12d5 Mon Sep 17 00:00:00 2001
+From: Fikri <fikri@mail.com>
+Date: Thu, 9 Oct 2025 01:55:35 +0000
+Subject: [PATCH] fix: extract cert linking
+
+---
+ scripts/Makefile.host | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/scripts/Makefile.host b/scripts/Makefile.host
+index 133edfae5b8a..d421be591d86 100644
+--- a/scripts/Makefile.host
++++ b/scripts/Makefile.host
+@@ -126,3 +126,5 @@ $(host-cxxobjs): $(obj)/%.o: $(src)/%.cc FORCE
+ 
+ targets += $(host-csingle)  $(host-cmulti) $(host-cobjs)\
+ 	   $(host-cxxmulti) $(host-cxxobjs)
++
++HOSTLOADLIBES_extract-cert := -lcrypto
+-- 
+2.43.0
+
